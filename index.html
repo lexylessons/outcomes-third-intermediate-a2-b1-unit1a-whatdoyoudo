@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jobs and Technology – Full Lesson</title>
+<style>
+/* SOFT TECH DESIGN TOKENS */
+:root {
+  --bg-paper: #f0f2f5;
+  --bg-surface: #ffffff;
+  --text-main: #1a202c;
+  --text-dim: #4a5568;
+  --accent: #4a90e2;
+  --border: #e2e8f0;
+  --success: #48bb78;
+  --error: #f56565;
+
+  /* Context Colors */
+  --ctx-1: #4a90e2;
+  --ctx-2: #9f7aea;
+  --ctx-3: #68d391;
+  --ctx-4: #ed8936;
+  --ctx-5: #fc8181;
+  --ctx-6: #4fd1c5;
+
+  /* Audio box helpers */
+  --card-bg: var(--bg-surface);
+  --radius: 24px;
+  --shadow: 0 4px 12px rgba(0,0,0,0.06);
+  --border-color: var(--border);
+  --text-muted: var(--text-dim);
+}
+
+html { font-size: 20px; scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-paper);
+  color: var(--text-main);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0 20px 100px;
+  min-height: 100vh;
+  transition: background-color 0.5s ease;
+}
+
+/* PROMINENT STATIC TECH GRAPHICS */
+.tech-bg {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.7;
+}
+.tech-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%234a90e2' stroke-opacity='0.25' stroke-width='1.5'%3E%3Cpath d='M50 50V0M0 50h50M50 50l50 50M50 50L0 100'/%3E%3Ccircle fill='%234a90e2' fill-opacity='0.2' cx='50' cy='50' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  mask-image: radial-gradient(circle at center, black, transparent 85%);
+}
+
+/* Background Shifts */
+body.ctx-1 { --accent: var(--ctx-1); background-color: #f5f5f0; }
+body.ctx-2 { --accent: var(--ctx-2); background-color: #f5f2f8; }
+body.ctx-3 { --accent: var(--ctx-3); background-color: #f1f8f3; }
+body.ctx-4 { --accent: var(--ctx-4); background-color: #f8f5f1; }
+body.ctx-5 { --accent: var(--ctx-5); background-color: #f8f1f1; }
+body.ctx-6 { --accent: var(--ctx-6); background-color: #f1f8f8; }
+
+/* CONTAINER & HEADER */
+.container { max-width: 850px; margin: 0 auto; position: relative; }
+header { text-align: center; padding: 60px 0 30px; }
+h1 {
+  font-size: 2.5rem;
+  letter-spacing: -0.04em;
+  margin: 10px 0;
+  font-weight: 800;
+  color: var(--text-main);
+  background: linear-gradient(135deg, var(--text-main) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05));
+}
+.subtitle {
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+/* SOFT NAVIGATION */
+.top-nav-wrapper { position: sticky; top: 15px; z-index: 100; margin-bottom: 40px; }
+.top-nav {
+  background: rgba(248, 250, 252, 0.75);
+  backdrop-filter: blur(15px);
+  border-radius: 24px;
+  padding: clamp(4px, 1vw, 8px);
+  display: flex;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 15px 35px -10px rgba(0,0,0,0.05);
+  position: relative;
+}
+.nav-tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 12px 4px;
+  cursor: pointer;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 16px;
+  transition: all 0.3s;
+}
+.nav-tab:active { transform: scale(0.95); }
+.nav-tab .label { font-size: 0.85rem; font-weight: 600; color: var(--text-dim); }
+.nav-tab .sub { font-size: 0.6rem; color: #a0aec0; text-transform: uppercase; margin-top: 3px; }
+
+.nav-pill-bg {
+  position: absolute;
+  top: 8px; bottom: 8px; left: 8px;
+  width: calc(16.66% - 3px);
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.5s cubic-bezier(0.2, 1, 0.2, 1);
+  z-index: 1;
+}
+
+/* CARDS */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 32px;
+  padding: 40px;
+  margin-bottom: 30px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 10px 20px -5px rgba(0, 0, 0, 0.05);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1),
+              box-shadow 0.3s ease;
+}
+.card:hover { box-shadow: 0 20px 50px -20px rgba(0,0,0,0.08); }
+h2 {
+  font-size: 1.3rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 0;
+}
+h2::before {
+  content: "";
+  width: 6px;
+  height: 22px;
+  background: var(--accent);
+  border-radius: 10px;
+  opacity: 0.6;
+}
+
+/* INPUTS & INTERACTIVES */
+.vocab-item {
+  background: rgba(0, 0, 0, 0.02);
+  padding: 20px 25px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  margin-bottom: 10px;
+  transition: 0.3s;
+}
+.vocab-item:hover {
+  background: #fff;
+  border-color: var(--border);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+}
+
+textarea {
+  width: 95%;
+  border: 2px solid #eaedf0;
+  border-radius: 20px;
+  padding: 20px;
+  font-family: inherit;
+  font-size: 1rem;
+  background: rgba(255,255,255,0.6);
+  resize: vertical;
+  min-height: 120px;
+  transition: 0.3s;
+  color: var(--text-main);
+  transform: translateY(-1px);
+}
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.08);
+}
+
+.flashcard {
+  background: #fff;
+  border: 1px solid #eaedf0;
+  padding: 24px;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+.flashcard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+  border-color: var(--accent);
+}
+.flashcard.correct {
+  background: #f8fafc;
+  border-color: var(--accent);
+  border-width: 2px;
+}
+
+.gap-input {
+  background: #f1f5f9;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-weight: 600;
+  text-align: center;
+  width: 140px;
+  transition: 0.3s;
+}
+.gap-input:focus { outline: none; background: #fff; border-color: var(--accent); }
+.gap-input.correct { background: #dcfce7; color: #166534; box-shadow: 0 0 15px rgba(72,187,120,0.2); }
+.gap-input.incorrect { background: #fee2e2; color: #991b1b; box-shadow: 0 0 15px rgba(245,101,101,0.2); }
+
+.btn-check {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: 0.3s;
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.2);
+}
+.btn-check:hover {
+  opacity: 0.95;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
+}
+
+/* PROGRESS BADGE */
+#saveStatus {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: var(--text-main);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  opacity: 0;
+  transition: 0.5s;
+  z-index: 1000;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; animation: slideUp 0.6s cubic-bezier(0.2, 1, 0.2, 1); }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Matching grid */
+.q4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+  align-items: flex-start;
+}
+.q4-item {
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.q4-item.selected { border-left-color: var(--accent); background: #e8f0fe; }
+.q4-item.correct  { border-left-color: var(--success); background: #e8f5e9; }
+.q4-item.incorrect{ border-left-color: var(--error);   background: #ffebee; }
+
+/* Audio Player */
+.audio-wrapper {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 50px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+}
+.audio-label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+.audio-frame { width: 100%; height: 60px; border: none; overflow: hidden; }
+
+/* Highlight box */
+.box-highlight {
+  background: #f0f2f5;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 15px 0;
+  border: 1px solid var(--border);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  html { font-size: 18px; }
+  .q4-grid { grid-template-columns: 1fr; }
+  .container { padding: 0 10px; }
+  .card { padding: 25px; border-radius: 24px; }
+  .top-nav .sub { display: none; }
+}
+</style>
+</head>
+<body class="ctx-1">
+<div class="tech-bg"></div>
+
+<div class="container">
+  <header>
+    <div class="subtitle">Unit 1 – Jobs and work</div>
+    <h1>1A: What do you do?</h1>
+  </header>
+
+  <div class="top-nav-wrapper">
+    <div class="top-nav">
+      <div class="nav-pill-bg"></div>
+      <button type="button" class="nav-tab" onclick="goToPage(1)">
+        <span class="label">Interaction</span>
+        <span class="sub">Speaking</span>
+      </button>
+      <button type="button" class="nav-tab" onclick="goToPage(2)">
+        <span class="label">Vocabulary</span>
+        <span class="sub">Jobs</span>
+      </button>
+      <button type="button" class="nav-tab" onclick="goToPage(3)">
+        <span class="label">Listening</span>
+        <span class="sub">Work</span>
+      </button>
+      <button type="button" class="nav-tab" onclick="goToPage(4)">
+        <span class="label">Grammar</span>
+        <span class="sub">Present</span>
+      </button>
+      <button type="button" class="nav-tab" onclick="goToPage(5)">
+        <span class="label">Practice</span>
+        <span class="sub">Conversation</span>
+      </button>
+      <button type="button" class="nav-tab" onclick="goToPage(6)">
+        <span class="label">Dictionary</span>
+        <span class="sub">Review</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="saveStatus">Progress saved</div>
+
+  <form id="lessonForm">
+    <!-- PAGE 1: SPEAKING -->
+    <div class="page active" id="page1">
+      <section class="card">
+        <h2>Key vocabulary</h2>
+        <p>Click a card to add the term to your personal <strong>Dictionary</strong>.</p>
+        <div id="flashcardGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;"></div>
+      </section>
+
+      <section class="card">
+        <h2>1.1 Speaking</h2>
+        <p>1. Look at the photo. What is the person’s job? What do you think this person does during a normal day at work?</p>
+        <p>2. What do you think is good about this job? What do you think is bad about it?</p>
+        <div style="text-align:center; margin-bottom:18px;">
+          <img src="https://cdn.sourceflow.co.uk/__gallery/e6e909b9-61a7-44c1-bcd8-e5202b4ad77c"
+               alt="Delivery driver"
+               style="max-width:100%; border-radius:14px; box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+        </div>
+        <textarea id="p1_notes1" placeholder="Write your ideas here..."></textarea>
+      </section>
+
+      <section class="card">
+        <h2>1.2 Your own work</h2>
+        <p>1. Do you work? If yes, what do you do? Do you enjoy it? Why? / Why not?</p>
+        <p>2. If not, what did you do in the past or what do you want to do in the future?</p>
+        <p>3. What three things are the most important for you in a job?</p>
+        <textarea id="p1_notes2" placeholder="Notes from your discussion..."></textarea>
+      </section>
+    </div>
+
+    <!-- PAGE 2: VOCABULARY -->
+    <div class="page" id="page2">
+      <section class="card">
+        <div class="box-highlight">
+          <h2>Questions about jobs</h2>
+          <p>For some common topics, we use fixed question and response phrases. It’s helpful to learn the whole phrases and not worry too much about how they are formed.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2.1 Talking about jobs</h2>
+        <p>Complete the phrases using words from the tech &amp; job sector.</p>
+        <div class="vocab-item" style="border:2px dashed var(--accent); background:rgba(255,255,255,0.8); text-align:center;">
+          <strong>Word box:</strong> enquiries, the minimum wage, myself, research, my own company, part-time, the fashion industry
+        </div>
+        <div class="vocab-item">1. <strong>deal with</strong> problems / customers /
+          <input class="gap-input" id="v2_1" placeholder="...">
+        </div>
+        <div class="vocab-item">2. <strong>earn</strong> good money / £3000 a month /
+          <input class="gap-input" id="v2_2" placeholder="...">
+        </div>
+        <div class="vocab-item">3. <strong>do</strong> essential work / training /
+          <input class="gap-input" id="v2_3" placeholder="...">
+        </div>
+        <div class="vocab-item">4. <strong>work for</strong> Microsoft / the government /
+          <input class="gap-input" id="v2_4" placeholder="...">
+        </div>
+        <div class="vocab-item">5. <strong>run</strong> a hotel / a restaurant /
+          <input class="gap-input" id="v2_5" placeholder="...">
+        </div>
+        <div class="vocab-item">6. <strong>work</strong> hard / late /
+          <input class="gap-input" id="v2_6" placeholder="...">
+        </div>
+        <div class="vocab-item">7. <strong>work in</strong> IT / education /
+          <input class="gap-input" id="v2_7" placeholder="...">
+        </div>
+        <button type="button" class="btn-check" onclick="checkVocabJobs()">Verify Answers</button>
+        <p id="v2_feedback" style="font-size:0.9rem; color:var(--text-dim); margin-top:8px;"></p>
+      </section>
+
+      <section class="card">
+        <h2>2.2 Questions about work</h2>
+        <p>Match the questions (1–6) with their answers (a–f). Click one question and then one answer.</p>
+        <p id="q4_feedback" style="font-size:0.9rem; color:var(--text-dim); margin-bottom:8px;"></p>
+
+        <div class="q4-grid">
+          <div>
+            <div class="vocab-item q4-item" data-side="left" data-id="1">1. What do you do?</div>
+            <div class="vocab-item q4-item" data-side="left" data-id="2">2. Where do you work?</div>
+            <div class="vocab-item q4-item" data-side="left" data-id="3">3. How long have you worked there?</div>
+            <div class="vocab-item q4-item" data-side="left" data-id="4">4. Do you enjoy it?</div>
+            <div class="vocab-item q4-item" data-side="left" data-id="5">5. What are the hours like?</div>
+            <div class="vocab-item q4-item" data-side="left" data-id="6">6. What are your co‑workers like? Do you get on?</div>
+          </div>
+          <div>
+            <div class="vocab-item q4-item" data-side="right" data-id="a">
+              a. Yeah, it’s good. Sometimes it’s a bit boring – like any job – but basically it’s fine.
+            </div>
+            <div class="vocab-item q4-item" data-side="right" data-id="b">
+              b. Five years. I did my training after I finished school.
+            </div>
+            <div class="vocab-item q4-item" data-side="right" data-id="c">
+              c. I’m a police officer.
+            </div>
+            <div class="vocab-item q4-item" data-side="right" data-id="d">
+              d. In a section in Santiago de Chile.
+            </div>
+            <div class="vocab-item q4-item" data-side="right" data-id="e">
+              e. Yeah, they’re great. We often go out together after work.
+            </div>
+            <div class="vocab-item q4-item" data-side="right" data-id="f">
+              f. Not great. I often work nights, so it’s hard. It makes having a social life difficult.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 3: LISTENING -->
+    <div class="page" id="page3">
+      <section class="card">
+        <h2>3.1 Listening – Two conversations about work</h2>
+        <p>Listen to two conversations about work. What questions do they ask in each conversation?</p>
+
+        <div class="audio-wrapper">
+          <span class="audio-label">🎧 Play Lesson Audio</span>
+          <iframe class="audio-frame"
+                  src="https://drive.google.com/file/d/1u64uPa8YtzU4iC4mjKWj-EppKHXms3m_/preview">
+          </iframe>
+        </div>
+
+        <textarea id="p3_conv_q"
+          placeholder="Conversation 1: they ask questions ...&#10;Conversation 2: they ask questions ..."></textarea>
+        <button type="button" class="btn-check" onclick="checkListening7()">Check answers 3.1</button>
+        <p id="l7_feedback" style="font-size:0.9rem; color:var(--text-dim); margin-top:8px;"></p>
+      </section>
+
+      <section class="card">
+        <h2>3.2 Emre, Veronika or both?</h2>
+        <p>Work in pairs. Are the sentences about Emre (E), Veronika (V) or both (B)? Then listen again and check your answers.</p>
+
+        <p>1. I’m not working at the moment.</p>
+        <p>2. I’m living away from my family.</p>
+        <p>3. I don’t run the business. I just work there.</p>
+        <p>4. I don’t always agree with the people I work with.</p>
+        <p>5. I’m working on a big project now.</p>
+        <p>6. I work in the fashion industry.</p>
+        <p>7. I see my family every month.</p>
+        <p>8. I like dealing with problems.</p>
+
+        <textarea id="p3_AB"
+          placeholder="Write E (Emre), V (Veronika) or B (both) for each sentence, e.g. 1–V, 2–B, ..."></textarea>
+        <button type="button" class="btn-check" onclick="checkListening8()">Check answers 3.2</button>
+        <p id="l8_feedback" style="font-size:0.9rem; color:var(--text-dim); margin-top:8px;"></p>
+      </section>
+
+      <section class="card">
+        <h2>3.3 Discussion</h2>
+        <p>1. Who do you think has the better job – Emre or Veronika? Why?</p>
+        <p>2. Are any of the sentences in 3.2 true for you? Why? / Why not?</p>
+        <p>3. Do you know anyone who travels a lot because of their job? What do they do? Are they happy?</p>
+        <p>4. Could you work with people in your family? Why? / Why not?</p>
+        <textarea id="p3_disc" placeholder="Notes from your discussion..."></textarea>
+      </section>
+    </div>
+
+    <!-- PAGE 4: GRAMMAR -->
+    <div class="page" id="page4">
+      <section class="card">
+        <h2>4.1 Look at the sentences</h2>
+        <div class="box-highlight">
+          <p><strong>Present simple</strong></p>
+          <p>1. We <strong>have</strong> a couple of clothes shops.</p>
+          <p>2. I <strong>don’t always agree</strong> with the people I <strong>work</strong> with.</p>
+          <p>3. <strong>Where do you work?</strong></p>
+          <p>4. He <strong>usually sees</strong> his family every month.</p>
+          <hr>
+          <p style="margin-top:14px;"><strong>Present continuous</strong></p>
+          <p>5. I<strong>’m doing</strong> an MBA here.</p>
+          <p>6. I<strong>’m not working</strong> at the moment.</p>
+          <p>7. <strong>Which hotel are you staying</strong> in?</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4.2 Meaning</h2>
+        <p><strong>Present simple (sentences 1–4)</strong></p>
+        <p>• Things that happen again and again.<br>
+           • Permanent / usual situations.<br>
+           • Time words: <em>always</em>, <em>every month</em>, <em>usually</em>.<br>
+           • They show how often something happens.
+        </p>
+
+        <p><strong>Present continuous (sentences 5–7)</strong></p>
+        <p>• What is happening now or around now.<br>
+           • Temporary situations.<br>
+           • Limited time; only for this visit.
+        </p>
+
+        <textarea id="g4_meaning_notes"
+          placeholder="Write in your own words what the two tenses mean..."></textarea>
+      </section>
+
+      <section class="card">
+        <h2>4.3 Form</h2>
+        <p><strong>Present simple</strong></p>
+        <p><em>Affirmative:</em> subject + base verb. For he / she / it: verb + <em>s</em>.<br>
+          Example: <strong>He usually sees his family every month.</strong>
+        </p>
+        <p><em>Negative:</em> subject + <em>do not / does not</em> + verb.<br>
+          Example: <strong>I don’t always agree with the people I work with.</strong>
+        </p>
+        <p><em>Questions:</em> <em>do / does</em> + subject + verb.<br>
+          Example: <strong>Where do you work?</strong>
+        </p>
+
+        <p><strong>Present continuous</strong></p>
+        <p><em>Affirmative:</em> <em>am / is / are</em> + verb + <em>-ing</em>.<br>
+          Example: <strong>I’m doing an MBA here.</strong>
+        </p>
+        <p><em>Negative:</em> <em>am / is / are + not</em> + verb + <em>-ing</em>.<br>
+          Example: <strong>I’m not working at the moment.</strong>
+        </p>
+        <p><em>Questions:</em> <em>am / is / are</em> + subject + verb + <em>-ing</em>.<br>
+          Example: <strong>Which hotel are you staying in?</strong>
+        </p>
+
+        <textarea id="g4_form_notes"
+          placeholder="Write your own example sentences using each form..."></textarea>
+      </section>
+
+      <section class="card">
+        <h2>4.4 Time expressions</h2>
+        <p><strong>Examples</strong></p>
+        <p>He usually sees his family every month.</p>
+        <p>I’m writing a report at the moment.</p>
+        <p>She’s working nights this week.</p>
+
+        <p><strong>Present simple time expressions:</strong> always, usually, every month.</p>
+        <p><strong>Present continuous time expressions:</strong> at the moment, this week.</p>
+
+        <textarea id="g4_time_expr"
+          placeholder="Write more time expressions for each tense, e.g. every day, now, these days..."></textarea>
+      </section>
+
+      <section class="card">
+        <h2>4.5 Choose the correct sentence</h2>
+        <p>For each pair, decide which sentence is better or more natural and why.</p>
+
+        <p>1 a) I work in a shop.<br>
+           &nbsp;&nbsp; b) I’m working in a shop this month.
+        </p>
+        <p>2 a) She’s working in Canada this month.<br>
+           &nbsp;&nbsp; b) She works in Canada this month.
+        </p>
+        <p>3 a) I usually go to London every two weeks.<br>
+           &nbsp;&nbsp; b) I’m usually going to London every two weeks.
+        </p>
+
+        <textarea id="g4_choose"
+          placeholder="Explain why the underlined choices are better in each pair."></textarea>
+      </section>
+
+      <section class="card">
+        <h2>4.6 Rules in your own words</h2>
+        <p>Use these notes to write your own rules for the two tenses.</p>
+        <p>• Present simple: permanent facts, things that don’t change, habits and routines.<br>
+           • Present continuous: actions in progress now or temporary situations.<br>
+           • Present simple form: subject + base verb (add <em>s</em> for he / she / it); negatives with <em>do not / does not</em>; questions with <em>do / does</em> at the start.<br>
+           • Present continuous form: <em>am / is / are</em> + verb + <em>-ing</em>; negatives with <em>am / is / are + not</em>; questions with <em>am / is / are</em> at the start.
+        </p>
+        <textarea id="g4_rules_own"
+          placeholder="Write the rules for present simple and present continuous in your own words."></textarea>
+      </section>
+
+      <section class="card">
+        <h2>4.7 Exercise 1 – Choose the correct option</h2>
+        <p>Choose the correct option in each sentence.</p>
+
+        <p>
+          1 A: So,
+          <select class="gap-input" id="ex1_1a">
+            <option value="">---</option>
+            <option value="ps">what do you do?</option>
+            <option value="pc">what are you doing?</option>
+          </select>
+          <br>
+          &nbsp;&nbsp;B: I work for a bank.
+        </p>
+
+        <p>
+          2 A:
+          <select class="gap-input" id="ex1_2a">
+            <option value="">---</option>
+            <option value="wrong">How does your job go</option>
+            <option value="right">How’s your job going at the moment?</option>
+          </select>
+          OK?<br>
+          &nbsp;&nbsp;B: Yeah, fine, but we’re very busy.
+          <select class="gap-input" id="ex1_2b">
+            <option value="">---</option>
+            <option value="wrong">We work</option>
+            <option value="right">We’re working</option>
+          </select>
+          on a new project this month.
+        </p>
+
+        <p>
+          3 A: What time
+          <select class="gap-input" id="ex1_3a">
+            <option value="">---</option>
+            <option value="right">do you start</option>
+            <option value="wrong">are you starting</option>
+          </select>
+          work?<br>
+          &nbsp;&nbsp;B:
+          <select class="gap-input" id="ex1_3b">
+            <option value="">---</option>
+            <option value="right">I start</option>
+            <option value="wrong">I’m starting</option>
+          </select>
+          at eight – and my office is on the other side of town, so
+          <select class="gap-input" id="ex1_3c">
+            <option value="">---</option>
+            <option value="right">I usually leave</option>
+            <option value="wrong">I’m usually leaving</option>
+          </select>
+          the house around seven.
+          <select class="gap-input" id="ex1_3d">
+            <option value="">---</option>
+            <option value="right">I usually get up</option>
+            <option value="wrong">I’m getting up</option>
+          </select>
+          around six.
+        </p>
+
+        <p>
+          4 A: How’s business?<br>
+          &nbsp;&nbsp;B:
+          <select class="gap-input" id="ex1_4a">
+            <option value="">---</option>
+            <option value="wrong">It does</option>
+            <option value="right">It’s doing</option>
+          </select>
+          well at the moment, thanks.
+        </p>
+
+        <p>
+          5 He’s unemployed at the moment.
+          <select class="gap-input" id="ex1_5a">
+            <option value="">---</option>
+            <option value="wrong">He looks</option>
+            <option value="right">He’s looking</option>
+          </select>
+          for a job, but it’s difficult.
+        </p>
+
+        <p>
+          6
+          <select class="gap-input" id="ex1_6a">
+            <option value="">---</option>
+            <option value="wrong">I work</option>
+            <option value="right">I’m working</option>
+          </select>
+          from home this week.
+          <select class="gap-input" id="ex1_6b">
+            <option value="">---</option>
+            <option value="wrong">They redecorate</option>
+            <option value="right">They’re redecorating</option>
+          </select>
+          the office.
+        </p>
+
+        <button type="button" class="btn-check" onclick="checkG4Ex1()">Check answers 4.7</button>
+        <p id="g4_ex1_feedback" style="font-size:0.9rem; color:var(--text-dim); margin-top:8px;"></p>
+      </section>
+
+      <section class="card">
+        <h2>4.8 Exercise 2 – Correct the sentences</h2>
+        <p>Four of these sentences are incorrect. Rewrite them correctly.</p>
+
+        <p>1. It rains, so let’s stay at home until it stops.</p>
+        <textarea id="g4_ex2_1" placeholder="Rewrite if necessary..."></textarea>
+
+        <p>2. I’m sometimes cycling to work.</p>
+        <textarea id="g4_ex2_2" placeholder="Rewrite if necessary..."></textarea>
+
+        <p>3. I hate my job at the moment.</p>
+        <textarea id="g4_ex2_3" placeholder="Rewrite if necessary..."></textarea>
+
+        <p>4. Karen knows the guy who is owning that restaurant.</p>
+        <textarea id="g4_ex2_4" placeholder="Rewrite if necessary..."></textarea>
+
+        <p>5. Their business doesn’t do very well at the moment.</p>
+        <textarea id="g4_ex2_5" placeholder="Rewrite if necessary..."></textarea>
+
+        <p>6. They’re building a new shopping centre near here.</p>
+        <textarea id="g4_ex2_6" placeholder="Rewrite if necessary..."></textarea>
+
+        <button type="button" class="btn-check" onclick="checkG4Ex2()">Check answers 4.8</button>
+        <p id="g4_ex2_feedback" style="font-size:0.9rem; color:var(--text-dim); margin-top:8px;"></p>
+      </section>
+    </div>
+
+    <!-- PAGE 5: PRACTICE & CONVERSATION -->
+    <div class="page" id="page5">
+      <section class="card">
+        <h2>Grammar box – Present simple &amp; present continuous</h2>
+        <div class="box-highlight">
+          <p><strong>Present simple and present continuous</strong></p>
+          <p>We generally use two structures to talk about the present – the <strong>present simple</strong> and the <strong>present continuous</strong>.</p>
+
+          <p><strong>Present simple – forms and examples</strong></p>
+          <p><strong>1. We have</strong> a couple of clothes shops.</p>
+          <p>2. I <strong>don’t always agree</strong> with the people I <strong>work</strong> with.</p>
+          <p><strong>3. Where do you work?</strong></p>
+          <p>4. He <strong>usually sees</strong> his family every month.</p>
+          <hr>
+          <p><strong>Present continuous – forms and examples</strong></p>
+          <p><strong>1. I’m doing</strong> an MBA here.</p>
+          <p><strong>2. I’m not working</strong> at the moment.</p>
+          <p><strong>3. Which hotel are you staying</strong> in?</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>5.1 Present simple or continuous?</h2>
+        <p>Look at the examples in the Grammar box. Decide if each rule is about the present simple (PS) or the present continuous (PC).</p>
+
+        <p>1 It describes temporary, unfinished actions.
+          <select class="gap-input" id="ex5_1_1">
+            <option value="">---</option>
+            <option value="PS">PS</option>
+            <option value="PC">PC</option>
+          </select>
+        </p>
+        <p>2 It describes something that is generally true.
+          <select class="gap-input" id="ex5_1_2">
+            <option value="">---</option>
+            <option value="PS">PS</option>
+            <option value="PC">PC</option>
+          </select>
+        </p>
+        <p>3 It’s often used with time phrases like <em>at the moment</em>, <em>this month</em> and <em>this week</em>.
+          <select class="gap-input" id="ex5_1_3">
+            <option value="">---</option>
+            <option value="PS">PS</option>
+            <option value="PC">PC</option>
+          </select>
+        </p>
+        <p>4 It’s often used with adverbs like <em>always</em>, <em>usually</em>, <em>sometimes</em> and <em>never</em>.
+          <select class="gap-input" id="ex5_1_4">
+            <option value="">---</option>
+            <option value="PS">PS</option>
+            <option value="PC">PC</option>
+          </select>
+        </p>
+        <p>5 The third person singular form ends in an -s.
+          <select class="gap-input" id="ex5_1_5">
+            <option value="">---</option>
+            <option value="PS">PS</option>
+            <option value="PC">PC</option>
+          </select>
+        </p>
+        <p>6 Negatives are formed with <em>am / is / are + not + -ing</em>.
+          <select class="gap-input" id="ex5_1_6">
+            <option value="">---</option>
+            <option value="PS">PS</option>
+            <option value="PC">PC</option>
+          </select>
+        </p>
+
+        <button type="button" class="btn-check" onclick="checkEx5_1()">Check answers 5.1</button>
+        <p id="ex5_1_feedback" style="font-size:0.9rem; color:var(--text-dim); margin-top:8px;"></p>
+      </section>
+
+      <section class="card">
+        <h2>5.2 Present simple vs present continuous – verb forms</h2>
+        <p>Complete the pairs of sentences (1–3) with the correct form of the verbs in bold. Use the present simple in one sentence and the present continuous in the other.</p>
+
+        <p><strong>1. run</strong></p>
+        <p>a. My parents
+          <input class="gap-input" id="ex5_2_1a" placeholder="...">
+          a small family hotel in Kyoto.
+        </p>
+        <p>b. I
+          <input class="gap-input" id="ex5_2_1b" placeholder="...">
+          the shop while my boss is on holiday.
+        </p>
+
+        <p><strong>2. try</strong></p>
+        <p>a. As a good businessperson, I always
+          <input class="gap-input" id="ex5_2_2a" placeholder="...">
+          to give my customers what they want.
+        </p>
+        <p>b. He
+          <input class="gap-input" id="ex5_2_2b" placeholder="...">
+          to find work in the TV industry at the moment, but it’s very competitive.
+        </p>
+
+        <p><strong>3. earn</strong></p>
+        <p>a. I want to get a new job because I
+          <input class="gap-input" id="ex5_2_3a" placeholder="...">
+          the minimum wage at the moment.
+        </p>
+        <p>b. I want to become a lawyer because they
+          <input class="gap-input" id="ex5_2_3b" placeholder="...">
+          good money.
+        </p>
+
+        <button type="button" class="btn-check" onclick="checkEx5_2()">Check answers 5.2</button>
+        <p id="ex5_2_feedback" style="font-size:0.9rem; color:var(--text-dim); margin-top:8px;"></p>
+      </section>
+
+      <section class="card">
+        <h2>5.4 Talking about now</h2>
+        <p>Work in groups. Discuss the questions. Use the present simple and present continuous.</p>
+        <p>• What two or three things are you doing at the moment that are different to your normal habits?<br>
+           <i>Example: I’m going to the gym to try and get fit for my walking holiday.</i>
+        </p>
+        <p>• What are you working on at the moment at school or in your job? Is it interesting?<br>
+           <i>Example: I’m helping to organise a conference. I’m enjoying it.</i>
+        </p>
+        <p>• What do you like about where you live and work? Are there any changes happening?<br>
+           <i>Example: I can walk to work from my flat. It only takes ten minutes.</i>
+        </p>
+        <textarea id="ex5_4_notes"
+          placeholder="Write your own answers using present simple and present continuous..."></textarea>
+      </section>
+
+      <section class="card">
+        <h2>5.5 Conversation practice – your job</h2>
+        <p>Think about how to answer the questions for your own job, or for a job you want to do in the future.</p>
+        <ol>
+          <li>What do you do?</li>
+          <li>Where do you work?</li>
+          <li>How long have you worked there?</li>
+          <li>Do you enjoy it?</li>
+          <li>What are the hours like?</li>
+          <li>What are your co‑workers like? Do you get on?</li>
+        </ol>
+        <textarea id="ex5_5_prep"
+          placeholder="Write short answers to the six questions here..."></textarea>
+      </section>
+    </div>
+
+    <!-- PAGE 6: DICTIONARY -->
+    <div class="page" id="page6">
+      <section class="card">
+        <h2>My dictionary</h2>
+        <div id="dictContainer"
+             style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;"></div>
+        <textarea id="dict_notes" placeholder="Notes from your lesson..."></textarea>
+      </section>
+    </div>
+
+    <button type="button" onclick="resetForm()"
+            style="background:none;border:none;color:var(--text-dim);cursor:pointer;display:block;margin:60px auto;font-size:0.9rem;opacity:0.6;">
+      Reset Progress
+    </button>
+  </form>
+</div>
+
+<script>
+const STORAGE_KEY = 'jobs_tech_offwhite_v1_';
+const DICT_KEY = STORAGE_KEY + 'dict';
+
+/* NAVIGATION */
+function goToPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + n).classList.add('active');
+  document.body.className = 'ctx-' + n;
+  const pill = document.querySelector('.nav-pill-bg');
+  if (pill) pill.style.transform = `translateX(${(n-1) * 100}%)`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* FLASHCARDS DATA */
+const flashcardData = [
+  { word: "to argue", def: "when people disagree about something and speak to each other in an angry way; you can argue with someone or argue about / over something." },
+  { word: "argument", def: "a situation when people argue; they may have a big argument about something." },
+  { word: "break", def: "a time when you stop working and relax for a short while before starting to work again, for example a lunch, tea or coffee break." },
+  { word: "co‑worker", def: "a person that works with you in the same company and is in a similar position to you." },
+  { word: "to deal with", def: "to solve a problem or manage a situation by doing something, for example dealing with problems, customers or enquiries." },
+  { word: "to do", def: "to perform an action or activity, for example to do essential work, training or research." },
+  { word: "to earn", def: "to receive an amount of money for the work you do, for example earn good money, earn $3,000 a month or earn the minimum wage." },
+  { word: "education", def: "the process of going to school, college or university to study, teach or learn." },
+  { word: "educational", def: "describes something, like a film or programme, that is useful for learning and teaching." },
+  { word: "educated", def: "having a good level of education; having studied a lot or to a high level." },
+  { word: "engineer", def: "someone whose job is to design or build things such as roads, bridges or machines." },
+  { word: "enquiry", def: "a question you ask when you want to find out information; you can receive or handle enquiries." },
+  { word: "to enquire", def: "to ask questions to get information; many people may enquire about a job or a course." },
+  { word: "essential", def: "necessary and very important; something that you must have or do." },
+  { word: "fashion industry", def: "all the people, companies and activities involved in the business of making and selling clothes." },
+  { word: "to get on", def: "to like someone and have a friendly relationship with them; you can get on with your boss or co‑workers." },
+  { word: "government", def: "the group of people that control and make laws for a country or a specific area." },
+  { word: "hours", def: "the time you have to spend at work each day or week, or the times when a business is open." },
+  { word: "minimum", def: "the smallest amount that is allowed or possible, for example the minimum wage or a minimum of 20 minutes." },
+  { word: "maximum", def: "the largest amount that is allowed or possible, for example a maximum speed or a maximum of 33 degrees." },
+  { word: "to retire", def: "to stop working because you have reached the age when people usually stop working." },
+  { word: "retirement", def: "the time in your life when you stop working permanently." },
+  { word: "retired", def: "no longer working because you have reached a certain age." },
+  { word: "research", def: "detailed study of a subject in order to find new information about it; you can do research into something." },
+  { word: "researcher", def: "someone whose job is to do research, often in a scientific or academic field." },
+  { word: "to run", def: "to be in control of something such as a hotel, restaurant or your own company." },
+  { word: "social life", def: "the part of your life that involves spending time with friends and family and doing enjoyable activities." },
+  { word: "to support (a team)", def: "to like a sports team and watch many of their games." },
+  { word: "training", def: "teaching or learning the skills that are needed to do a job, often on a training course." },
+  { word: "wage", def: "the money you are paid for your job, especially if you are paid hourly, daily or weekly." },
+  { word: "to work for", def: "to be employed by a company or a person, for example work for the government or work for yourself." },
+  { word: "to work hard", def: "to put a lot of time and effort into your job or studies." },
+  { word: "to work late", def: "to continue working after your normal working hours." },
+  { word: "to work part‑time", def: "to work fewer hours than a full‑time job, usually less than about 30 hours a week." },
+  { word: "to work in IT", def: "to have a job in information technology; you can also work in education or in the fashion industry." }
+];
+
+function getDict() { return JSON.parse(localStorage.getItem(DICT_KEY) || '[]'); }
+function saveDict(dict) { localStorage.setItem(DICT_KEY, JSON.stringify(dict)); }
+
+function buildFlashcards() {
+  const grid = document.getElementById('flashcardGrid');
+  if (!grid) return;
+  const dict = getDict();
+  grid.innerHTML = "";
+  flashcardData.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'flashcard' + (dict.some(d => d.word === item.word) ? ' correct' : '');
+    card.innerHTML = `<strong>${item.word}</strong><div style="font-size:0.85rem; color:var(--text-dim); margin-top:8px">${item.def}</div>`;
+    card.onclick = () => {
+      card.classList.toggle('correct');
+      toggleDict(item);
+    };
+    grid.appendChild(card);
+  });
+}
+
+function toggleDict(item) {
+  let dict = getDict();
+  const idx = dict.findIndex(d => d.word === item.word);
+  if (idx > -1) dict.splice(idx, 1); else dict.push(item);
+  saveDict(dict);
+  renderDict();
+  showSaved();
+}
+
+function renderDict() {
+  const container = document.getElementById('dictContainer');
+  if (!container) return;
+  const dict = getDict();
+  container.innerHTML = dict.length
+    ? dict.map(i => `<div class="flashcard correct"><strong>${i.word}</strong><div>${i.def}</div></div>`).join('')
+    : "<p style='color:var(--text-dim)'>Your dictionary is empty. Click cards in Section 1 to add them.</p>";
+}
+
+function showSaved() {
+  const s = document.getElementById('saveStatus');
+  if (!s) return;
+  s.style.opacity = '1';
+  setTimeout(() => { s.style.opacity = '0'; }, 1000);
+}
+
+function markInput(el, ok) {
+  if (!el) return;
+  el.classList.remove('correct','incorrect');
+  if (!el.value.trim()) return;
+  el.classList.add(ok ? 'correct' : 'incorrect');
+}
+
+/* 2.1 GAP EXERCISE */
+function checkVocabJobs() {
+  const key = {
+    v2_1: ['enquiries'],
+    v2_2: ['the minimum wage','minimum wage'],
+    v2_3: ['research'],
+    v2_4: ['myself'],
+    v2_5: ['my own company'],
+    v2_6: ['part-time','part time'],
+    v2_7: ['the fashion industry','fashion industry']
+  };
+  let allOk = true;
+  Object.keys(key).forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const val = el.value.trim().toLowerCase();
+    const ok = key[id].some(ans => ans.toLowerCase() === val);
+    if (!val || !ok) allOk = false;
+    markInput(el, ok);
+  });
+  const fb = document.getElementById('v2_feedback');
+  if (!fb) return;
+  fb.style.color = allOk ? 'var(--success)' : 'var(--error)';
+  fb.textContent = allOk
+    ? 'All answers are correct – well done!'
+    : 'Some answers need checking.';
+}
+
+/* 2.2 MATCHING (CLICKABLE PAIRS) */
+document.addEventListener('DOMContentLoaded', () => {
+  const q4Pairs = { "1":"c","2":"d","3":"b","4":"a","5":"f","6":"e" };
+  let qLeft = null, qRight = null;
+  const fb = document.getElementById('q4_feedback');
+
+  function clearSelected(side) {
+    document.querySelectorAll('.q4-item[data-side="' + side + '"]')
+      .forEach(el => { if (!el.classList.contains('correct')) el.classList.remove('selected','incorrect'); });
+  }
+
+  function updateFeedback() {
+    const allCorrect = Object.keys(q4Pairs).every(id => {
+      const leftEl = document.querySelector('.q4-item[data-side="left"][data-id="' + id + '"]');
+      return leftEl && leftEl.classList.contains('correct');
+    });
+    if (!fb) return;
+    fb.style.color = allCorrect ? 'var(--success)' : 'var(--text-dim)';
+    fb.textContent = allCorrect ? 'All pairs are correct – well done!' : '';
+  }
+
+  document.querySelectorAll('.q4-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const side = item.dataset.side;
+      const id = item.dataset.id;
+      if (item.classList.contains('correct')) return;
+
+      if (side === 'left') {
+        clearSelected('left');
+        item.classList.add('selected');
+        qLeft = id;
+      } else {
+        clearSelected('right');
+        item.classList.add('selected');
+        qRight = id;
+      }
+
+      if (qLeft && qRight) {
+        const expected = q4Pairs[qLeft];
+        const leftEl = document.querySelector('.q4-item[data-side="left"][data-id="' + qLeft + '"]');
+        const rightEl = document.querySelector('.q4-item[data-side="right"][data-id="' + qRight + '"]');
+        if (!leftEl || !rightEl) return;
+
+        if (qRight === expected) {
+          leftEl.classList.remove('selected','incorrect');
+          rightEl.classList.remove('selected','incorrect');
+          leftEl.classList.add('correct');
+          rightEl.classList.add('correct');
+          if (fb) { fb.style.color = 'var(--success)'; fb.textContent = 'Nice! That pair is correct.'; }
+        } else {
+          leftEl.classList.add('incorrect');
+          rightEl.classList.add('incorrect');
+          if (fb) { fb.style.color = 'var(--error)'; fb.textContent = 'Not a match – try again.'; }
+          setTimeout(() => {
+            leftEl.classList.remove('selected','incorrect');
+            rightEl.classList.remove('selected','incorrect');
+          }, 700);
+        }
+        qLeft = null; qRight = null;
+        updateFeedback();
+      }
+    });
+  });
+});
+
+/* LISTENING 3.1 – LIGHT CHECK */
+function checkListening7() {
+  const el = document.getElementById('p3_conv_q');
+  const fb = document.getElementById('l7_feedback');
+  if (!el || !fb) return;
+  const txt = el.value.toLowerCase();
+  const neededConv1 = [
+    'what do you do',
+    'where do you work',
+    'how long have you worked',
+    'do you enjoy',
+    'what are the hours like'
+  ];
+  const neededConv2 = [
+    'what do you do',
+    'do you get on',
+    'do you enjoy it',
+    "what's the business exactly",
+    'how many people work there'
+  ];
+  const hasAll1 = neededConv1.every(q => txt.includes(q));
+  const hasAll2 = neededConv2.every(q => txt.includes(q));
+  fb.style.color = (hasAll1 && hasAll2) ? 'var(--success)' : 'var(--error)';
+  fb.textContent = (hasAll1 && hasAll2)
+    ? 'Nice – you seem to have all the key questions for both conversations.'
+    : 'Some key questions are missing. Check the audio and your notes again.';
+}
+
+/* LISTENING 3.2 – E / V / B */
+function checkListening8() {
+  const key = { 1:'v',2:'b',3:'b',4:'v',5:'e',6:'v',7:'e',8:'e' };
+  const el = document.getElementById('p3_AB');
+  const fb = document.getElementById('l8_feedback');
+  if (!el || !fb) return;
+  const input = el.value.toLowerCase();
+  let allOk = true;
+  Object.keys(key).forEach(num => {
+    const pattern = new RegExp(num + '\\s*[-–:]?\\s*([evb])','i');
+    const match = input.match(pattern);
+    if (!match || match[1] !== key[num]) allOk = false;
+  });
+  fb.style.color = allOk ? 'var(--success)' : 'var(--error)';
+  fb.textContent = allOk
+    ? 'All your answers for 3.2 match the key (1 V, 2 B, 3 B, 4 V, 5 E, 6 V, 7 E, 8 E).'
+    : 'Some letters do not match the key. Check which sentences are about Emre (E), Veronika (V) or both (B).';
+}
+
+/* NORMALISE HELPER */
+function normaliseSentence(s) {
+  return s.toLowerCase().replace(/\s+/g,' ').replace(/[.,!?]/g,'').trim();
+}
+
+/* 4.7 DROPDOWN CHECK */
+function checkG4Ex1() {
+  const idsCorrect = {
+    ex1_1a:'ps',
+    ex1_2a:'right',
+    ex1_2b:'right',
+    ex1_3a:'right',
+    ex1_3b:'right',
+    ex1_3c:'right',
+    ex1_3d:'right',
+    ex1_4a:'right',
+    ex1_5a:'right',
+    ex1_6a:'right',
+    ex1_6b:'right'
+  };
+  let allOk = true;
+  Object.keys(idsCorrect).forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const ok = el.value === idsCorrect[id];
+    if (!el.value || !ok) allOk = false;
+    el.classList.remove('correct','incorrect');
+    if (!el.value) return;
+    el.classList.add(ok ? 'correct' : 'incorrect');
+  });
+  const fb = document.getElementById('g4_ex1_feedback');
+  if (!fb) return;
+  fb.style.color = allOk ? 'var(--success)' : 'var(--error)';
+  fb.textContent = allOk
+    ? 'All your choices are correct – nice work with present simple vs continuous.'
+    : 'Some choices are wrong or empty. Think about permanent situations (simple) vs temporary/now (continuous).';
+}
+
+/* 4.8 SENTENCE CORRECTION */
+function checkG4Ex2() {
+  const correct = {
+    g4_ex2_1: "it rains so lets stay at home until it stops",
+    g4_ex2_2: "i sometimes cycle to work",
+    g4_ex2_3: "i hate my job at the moment",
+    g4_ex2_4: "karen knows the guy who owns that restaurant",
+    g4_ex2_5: "their business isnt doing very well at the moment",
+    g4_ex2_6: "theyre building a new shopping centre near here"
+  };
+  let allOk = true;
+  Object.keys(correct).forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const user = normaliseSentence(el.value);
+    const ok = user === correct[id];
+    if (!user || !ok) allOk = false;
+    el.classList.remove('correct','incorrect');
+    if (!user) return;
+    el.classList.add(ok ? 'correct' : 'incorrect');
+  });
+  const fb = document.getElementById('g4_ex2_feedback');
+  if (!fb) return;
+  fb.style.color = allOk ? 'var(--success)' : 'var(--error)';
+  fb.textContent = allOk
+    ? 'All Exercise 2 sentences match the key.'
+    : 'Some of your corrections are different from the key. Check state verbs and present continuous.';
+}
+
+/* 5.1 – RULES PS/PC */
+function checkEx5_1() {
+  const answers = {
+    ex5_1_1:'PC',
+    ex5_1_2:'PS',
+    ex5_1_3:'PC',
+    ex5_1_4:'PS',
+    ex5_1_5:'PS',
+    ex5_1_6:'PC'
+  };
+  let allOk = true;
+  Object.keys(answers).forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const ok = el.value === answers[id];
+    if (!el.value || !ok) allOk = false;
+    el.classList.remove('correct','incorrect');
+    if (!el.value) return;
+    el.classList.add(ok ? 'correct' : 'incorrect');
+  });
+  const fb = document.getElementById('ex5_1_feedback');
+  if (!fb) return;
+  fb.style.color = allOk ? 'var(--success)' : 'var(--error)';
+  fb.textContent = allOk
+    ? 'All the rules are correct: PS = 2, 4, 5; PC = 1, 3, 6.'
+    : 'Some rules are wrong or empty. Remember: temporary/now → PC, habits/facts → PS.';
+}
+
+/* 5.2 – VERB FORMS */
+function checkEx5_2() {
+  const key = {
+    ex5_2_1a:['run'],
+    ex5_2_1b:["am running","i'm running","im running"],
+    ex5_2_2a:['try'],
+    ex5_2_2b:["is trying","he is trying","he's trying","hes trying"],
+    ex5_2_3a:["am earning","i am earning","i'm earning","im earning"],
+    ex5_2_3b:['earn']
+  };
+  let allOk = true;
+  Object.keys(key).forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const val = (el.value || '').trim().toLowerCase();
+    const ok = key[id].includes(val);
+    if (!val || !ok) allOk = false;
+    el.classList.remove('correct','incorrect');
+    if (!val) return;
+    el.classList.add(ok ? 'correct' : 'incorrect');
+  });
+  const fb = document.getElementById('ex5_2_feedback');
+  if (!fb) return;
+  fb.style.color = allOk ? 'var(--success)' : 'var(--error)';
+  fb.textContent = allOk
+    ? 'Good job – the simple and continuous forms are all correct.'
+    : 'Some verb forms need checking. One sentence in each pair is simple, the other is continuous.';
+}
+
+/* AUTOSAVE FOR ALL INPUTS / TEXTAREAS / SELECTS */
+window.addEventListener('load', () => {
+  buildFlashcards();
+  renderDict();
+  document.querySelectorAll('input, textarea, select').forEach(el => {
+    if (!el.id) return;
+    const saved = localStorage.getItem(STORAGE_KEY + el.id);
+    if (saved !== null) el.value = saved;
+    el.addEventListener('input', () => {
+      localStorage.setItem(STORAGE_KEY + el.id, el.value);
+      showSaved();
+    });
+    el.addEventListener('change', () => {
+      localStorage.setItem(STORAGE_KEY + el.id, el.value);
+      showSaved();
+    });
+  });
+});
+
+/* RESET */
+function resetForm() {
+  if (confirm('Clear all progress?')) {
+    localStorage.clear();
+    location.reload();
+  }
+}
+</script>
+</body>
+</html>
